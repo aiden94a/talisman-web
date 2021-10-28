@@ -2,9 +2,8 @@ import bannerImage from '@assets/talisman-hands.png'
 import { Button } from '@components'
 import { Banner } from '@components/Banner'
 import { useTranslation } from 'react-i18next'
-import { NavLink } from 'react-router-dom'
 
-export const EmptyBagsBanner = () => {
+export const EmptyBagsBanner = ({ onClick }) => {
   const { t } = useTranslation('banners')
   return (
     <Banner backgroundImage={bannerImage}>
@@ -13,9 +12,9 @@ export const EmptyBagsBanner = () => {
         <p>{t('empty.description')}</p>
       </div>
       <div className="cta">
-        <NavLink to="/buy">
-          <Button primary>{t('empty.primaryCta')}</Button>
-        </NavLink>
+        <Button primary onClick={onClick}>
+          {t('empty.primaryCta')}
+        </Button>
       </div>
     </Banner>
   )
