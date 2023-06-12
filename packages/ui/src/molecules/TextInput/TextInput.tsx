@@ -1,6 +1,6 @@
 import { useTheme } from '@emotion/react'
 import { useId, type ButtonHTMLAttributes, type DetailedHTMLProps, type PropsWithChildren, type ReactNode } from 'react'
-import { Text } from '../../atoms'
+import { Text, Surface } from '../../atoms'
 
 export type TextInputProps = React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement> & {
   type?: 'text' | 'number'
@@ -11,8 +11,6 @@ export type TextInputProps = React.DetailedHTMLProps<React.InputHTMLAttributes<H
   leadingSupportingText?: ReactNode
   /** @deprecated */
   isError?: boolean
-  // To disable label spacing
-  noLabel?: boolean
 }
 
 const TextInput = Object.assign(
@@ -23,7 +21,6 @@ const TextInput = Object.assign(
     trailingSupportingText,
     leadingSupportingText,
     isError,
-    noLabel,
     ...props
   }: TextInputProps) => {
     const theme = useTheme()
@@ -48,13 +45,12 @@ const TextInput = Object.assign(
             </Text.BodySmall>
           </div>
         )}
-        <div
+        <Surface
           css={{
             display: 'flex',
             alignItems: 'center',
             padding: '1.5rem',
             borderRadius: '1.25rem',
-            backgroundColor: theme.color.foreground,
           }}
         >
           <Text.Body
@@ -74,8 +70,8 @@ const TextInput = Object.assign(
             }}
           />
           {trailingIcon}
-        </div>
-        {!noLabel && (
+        </Surface>
+        {(leadingSupportingText || trailingSupportingText) && (
           <div
             css={{
               'display': 'flex',
