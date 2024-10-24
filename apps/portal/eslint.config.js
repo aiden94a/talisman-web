@@ -3,14 +3,13 @@ import tseslint from 'typescript-eslint'
 
 export default tseslint.config(...recommended, {
   rules: {
-    'react/prop-types': 'off',
     // TODO: turn this back on
     '@typescript-eslint/no-explicit-any': 'off',
-    'react-hooks/exhaustive-deps': [
+    '@typescript-eslint/no-unused-vars': [
       'warn',
-      {
-        additionalHooks: '(useRecoilCallback|useRecoilTransaction_UNSTABLE)',
-      },
+      { argsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_', ignoreRestSiblings: true, varsIgnorePattern: '^_' },
     ],
+    'react-hooks/exhaustive-deps': ['warn', { additionalHooks: '(useRecoilCallback|useRecoilTransaction_UNSTABLE)' }],
+    'react/prop-types': 'off',
   },
 })
